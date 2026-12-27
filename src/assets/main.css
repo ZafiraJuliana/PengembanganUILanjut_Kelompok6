@@ -16,3 +16,30 @@ body {
   padding: 0;
   -webkit-font-smoothing: antialiased;
 }
+.bg-dot-pattern {
+  background-image: radial-gradient(rgba(139, 92, 246, 0.16) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+}
+@keyframes floatBubble {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(6deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatBubble 7s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: floatBubble 5.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatBubble 8s ease-in-out 1.5s infinite;
+}
+html {
+  scroll-behavior: smooth;
+}
