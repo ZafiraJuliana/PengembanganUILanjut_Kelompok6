@@ -5,6 +5,7 @@ import ContactView from '../views/ContactView.vue'
 import ZafiraSpaceView from '../views/ZafiraSpaceView.vue'
 import RuthSpaceView from '../views/RuthSpaceView.vue'
 import NatasyaProjectDetailView from '../views/NatasyaProjectDetailView.vue'
+import ZafiraProjectDetailView from '../views/ZafiraProjectDetailView.vue'
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -38,7 +39,11 @@ const router = createRouter({
   name: 'natasya-project-detail',
   component: NatasyaProjectDetailView,
 },
-
+{
+  path: '/ruang-ide/zafira/:id',
+  name: 'zafira-project-detail',
+  component: ZafiraProjectDetailView,
+}
   ],
 })
 

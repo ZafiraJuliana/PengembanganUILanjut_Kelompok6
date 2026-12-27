@@ -26,43 +26,33 @@ onMounted(() => {
 const projects = ref([
   {
     id: 1,
-    category: 'BPMN',
-    title: 'Pemodelan Proses Bisnis UMKM',
-    desc: 'Analisis alur pemesanan dan inventaris menggunakan BPMN untuk meningkatkan efisiensi operasional harian.',
-    tech: ['BPMN', 'Bizagi'],
+    category: 'Deploy',
+    title: 'Mendeploy Website Memoo',
+    desc: 'Website Memoо dikembangkan sebagai platform digital untuk membantu mahasiswa mencatat dan mengelola materi perkuliahan secara lebih praktis. Proyek ini mencakup pengembangan antarmuka, fitur login, serta proses deployment website menggunakan Microsoft Azure agar dapat diakses secara online.',
+    tech: ['Microsoft Azure', 'Deployment'],
     bgClass: 'bg-[#FEF9C3]',
     dotClass: 'bg-[#FACC15]',
   },
   {
     id: 2,
-    category: 'UI/UX',
-    title: 'Redesign Aplikasi Mobile Edukasi',
-    desc: 'Perancangan wireframe hingga high-fidelity prototype di Figma dengan fokus pada pengalaman belajar yang ramah.',
-    tech: ['Figma', 'Prototyping'],
+    category: 'UI/UX & Web Development',
+    title: 'Perancangan Website BookMyspace',
+    desc: 'Perancangan antarmuka dan pengembangan website pemesanan ruang kerja online dengan alur navigasi yang praktis.',
+    tech: ['Figma', 'Laravel', 'HTML/CSS'],
     bgClass: 'bg-[#FFEDD5]',
     dotClass: 'bg-[#FB923C]',
   },
   {
     id: 3,
-    category: 'UML',
-    title: 'Perancangan Sistem Informasi Reservasi',
-    desc: 'Pemodelan Use Case, Activity Diagram, dan Class Diagram untuk kebutuhan sistem reservasi online.',
-    tech: ['UML', 'System Analysis'],
+    category: 'UI/UX Design',
+    title: 'Redisign Website Ekraf Hub',
+    desc: 'Perancangan ulang tampilan dan struktur informasi website Ekraf Hub agar lebih terstruktur dan mudah diakses.',
+    tech: ['Figma', 'UI/UX'],
     bgClass: 'bg-[#FEF3C7]',
     dotClass: 'bg-[#F59E0B]',
   },
-  {
-    id: 4,
-    category: 'Website',
-    title: 'Landing Page Katalog Produk',
-    desc: 'Pengembangan website profil dan katalog interaktif yang responsif dengan tampilan bersih dan modern.',
-    tech: ['HTML', 'CSS', 'Vue.js'],
-    bgClass: 'bg-[#ECFCCB]',
-    dotClass: 'bg-[#A3E635]',
-  },
 ])
 
-// Pencarian khusus berdasarkan title, category, dan tech saja
 const filteredProjects = computed(() => {
   const query = searchQuery.value.trim().toLowerCase()
   if (!query) return projects.value
@@ -244,7 +234,7 @@ const filteredProjects = computed(() => {
         </button>
       </div>
 
-      <!-- 3. GRID PROYEK LOKAL ZAFIRA -->
+<!-- 3. GRID PROYEK LOKAL ZAFIRA -->
       <div v-else class="grid md:grid-cols-3 gap-6 pb-16">
         <article
           v-for="item in filteredProjects"
@@ -273,15 +263,24 @@ const filteredProjects = computed(() => {
             </p>
           </div>
 
-          <div class="flex flex-wrap gap-1.5 pt-3 border-t border-zinc-100">
-            <span
-              v-for="t in item.tech"
-              :key="t"
-              class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 text-[10px] font-medium border border-amber-100"
-            >
-              {{ t }}
-            </span>
-          </div>
+<div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-zinc-100">
+  <div class="flex flex-wrap gap-1.5">
+    <span
+      v-for="t in item.tech"
+      :key="t"
+      class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 text-[10px] font-medium border border-amber-100"
+    >
+      {{ t }}
+    </span>
+  </div>
+
+  <RouterLink
+    :to="{ name: 'zafira-project-detail', params: { id: item.id } }"
+    class="px-3.5 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 text-[11px] font-bold text-amber-900 transition"
+  >
+    Lihat →
+  </RouterLink>
+</div>
         </article>
       </div>
     </div>

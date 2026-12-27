@@ -125,24 +125,28 @@ const PROJECT_DETAILS = {
     ],
   },
   '4': {
-    match: ['web', 'website', 'api', 'sistem', 'analisis kebutuhan'],
+    match: ['simpel', 'web', 'website', 'api', 'sistem', 'analisis kebutuhan'],
     background:
-      'Proses pencatatan dan koordinasi berbasis manual rentan menimbulkan keterlambatan rekap data serta inkonsistensi informasi antar pengguna. Diperlukan perancangan dan implementasi aplikasi web yang terstruktur.',
+      'Proses pengadaan barang dan jasa di Fakultas Psikologi Universitas Indonesia sebelumnya melibatkan berbagai media, seperti email, WhatsApp, dan Google Drive, sehingga pengelolaan data vendor dan dokumen pengadaan belum terintegrasi. Oleh karena itu, dikembangkan SIMPEL (Sistem Informasi Manajemen Pengadaan Elektronik Langsung), yaitu sistem berbasis web yang mengintegrasikan berbagai tahapan pengadaan dalam satu platform.',
     goal:
-      'Membangun solusi berbasis web dengan alur kebutuhan yang jelas, validasi data yang rapi, serta integrasi antarmuka dan layanan yang stabil.',
+      'Mengembangkan sistem informasi berbasis web untuk membantu pengelolaan vendor dan proses pengadaan barang/jasa, mulai dari penyampaian informasi paket, pendaftaran vendor, pengiriman penawaran, evaluasi, hingga negosiasi dan pemantauan hasil pengadaan.',
     outcomes: [
-      'Spesifikasi kebutuhan fungsional & alur proses',
-      'Antarmuka web responsif dan terintegrasi',
-      'Dokumentasi pengujian alur utama',
+      'Berhasil mengembangkan sistem SIMPEL berbasis web.',
+      'Mengimplementasikan fitur negosiasi harga dan evaluasi akhir pengadaan',
+      'Mengembangkan fitur riwayat vendor dan laporan hasil pengadaan',
     ],
     toolsDesc:
-      'Vue.js, Tailwind CSS, REST API, serta dokumentasi analisis kebutuhan dan skenario uji.',
+      'Laravel, PHP, My SQL, Visual Code Studio, Github',
     role:
-      'Menerjemahkan kebutuhan pengguna menjadi struktur fitur, membangun antarmuka halaman, dan memverifikasi alur navigasi.',
+      'Saya berperan sebagai pengembang sistem yang mengimplementasikan fitur negosiasi harga penawaran, evaluasi akhir pengadaan, status dan riwayat vendor, serta laporan hasil pengadaan. Saya juga menyesuaikan alur dan tampilan fitur agar sesuai dengan kebutuhan sistem SIMPEL.',
     docs: [
-      { label: 'BRD & Use Case', bg: 'bg-[#FCE7F3]', image: '', file: '', fileName: '' },
-      { label: 'Arsitektur Alur Data', bg: 'bg-[#EDE9FE]', image: '', file: '', fileName: '' },
-      { label: 'Test Scenario', bg: 'bg-[#E0F2FE]', image: '', file: '', fileName: '' },
+      {
+        label: 'Dokumentasi SIMPEL',
+        bg: 'bg-[#FCE7F3]',
+        image: '/diagrams/SIMPEL/SIMPEL.jpeg',
+        file: '',
+        fileName: '',
+      },
     ],
   },
 }
@@ -242,6 +246,13 @@ const roleText = computed(() => {
 const docBoxes = computed(() => {
   const p = project.value
   if (!p) return []
+
+  const titleLower = String(p.title || '').toLowerCase()
+  const isSimpel = String(p.id) === '4' || titleLower.includes('simpel')
+  if (isSimpel) {
+    return currentConfig.value?.docs || []
+  }
+
   if (Array.isArray(p.docs) && p.docs.length) {
     const palette = ['bg-[#FCE7F3]', 'bg-[#EDE9FE]', 'bg-[#E0F2FE]']
     return p.docs.map((d, i) =>
@@ -256,8 +267,10 @@ const docBoxes = computed(() => {
           }
     )
   }
+
   return currentConfig.value?.docs || []
 })
+
 </script>
 
 <template>
@@ -351,11 +364,14 @@ const docBoxes = computed(() => {
           <div
             :class="[
               'grid gap-5',
-              docBoxes.length === 2
-                ? 'sm:grid-cols-2 max-w-3xl mx-auto w-full'
-                : 'sm:grid-cols-3',
+              docBoxes.length === 1
+                ? 'grid-cols-1 max-w-md mx-auto w-full'
+                : docBoxes.length === 2
+                  ? 'sm:grid-cols-2 max-w-3xl mx-auto w-full'
+                  : 'sm:grid-cols-3',
             ]"
           >
+
             <template v-for="box in docBoxes" :key="box.label">
               <a
                 v-if="box.file"

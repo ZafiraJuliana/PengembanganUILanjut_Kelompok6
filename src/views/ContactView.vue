@@ -6,7 +6,7 @@ import teamHeroImg from '../assets/team-hero.jpeg'
 const members = ref([
   {
     name: 'Zafira Juliana',
-    github: 'https://github.com/username-zafira',
+    github: 'https://github.com/ZafiraJuliana',
     linkedin: 'https://www.linkedin.com/in/zafira-juliana-368285373',
   },
   {

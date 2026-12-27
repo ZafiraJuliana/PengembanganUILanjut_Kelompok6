@@ -93,7 +93,7 @@ const filteredProjects = computed(() => {
           Halo, Selamat datang di
           <span class="text-[#EC4899]">Ruang Ide Natasya</span>
         </h2>
-        <p class="text-xs text-zinc-500 mb-5">Menyiapkan koleksi proyek terbaik untukmu...</p>
+        <p class="text-xs text-zinc-500 mb-5">Tunggu Sebentar ya...</p>
 
         <div class="flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-[#F472B6] animate-bounce [animation-delay:-0.3s]"></span>
