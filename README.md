@@ -1,38 +1,46 @@
-# tubes natasya
+# PengembanganUILanjut_Kelompok6
 
-This template should help get you started developing with Vue 3 in Vite.
+# Team Portfolio Website
 
-## Recommended IDE Setup
+## Project Brief
+Team Portfolio Website merupakan website yang dikembangkan
+untuk memperkenalkan identitas kelompok, menampilkan
+profil setiap anggota, serta mendokumentasikan proyek
+yang telah dikerjakan oleh anggota tim.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+Website ini bertujuan memberikan informasi mengenai
+kemampuan, keahlian, pengalaman, dan hasil pekerjaan
+tim kepada pengunjung atau calon kolaborator.
 
-## Recommended Browser Setup
+## Project Objectives
+- Memperkenalkan identitas dan anggota tim.
+- Menampilkan kumpulan proyek yang telah dikerjakan.
+- Memberikan informasi detail mengenai setiap proyek.
+- Memudahkan pengunjung menghubungi anggota tim.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## Requirements
 
-## Customize configuration
+### Functional Requirements
+1. Website menampilkan halaman Home.
+2. Website menampilkan profil anggota tim.
+3. Website menampilkan daftar proyek.
+4. Pengunjung dapat melihat detail setiap proyek.
+5. Website menyediakan informasi kontak tim.
+6. Pengunjung dapat mencari atau memfilter proyek.
+7. Website mengambil data melalui API.
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+### Non-Functional Requirements
+1. Website memiliki tampilan responsif.
+2. Navigasi website mudah dipahami.
+3. Tampilan konsisten pada setiap halaman.
+4. Website dapat diakses melalui browser modern.
+5. Website memiliki performa dan accessibility yang baik.
 
-## Project Setup
-
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Compile and Minify for Production
-
-```sh
-npm run build
-```
+## Minimum Technical Requirements
+- Reusable Components
+- User Flow
+- State Management
+- API Integration 
+- Unit Testing / Function Testing
+- Git dan GitHub
+- GitHub Projects
