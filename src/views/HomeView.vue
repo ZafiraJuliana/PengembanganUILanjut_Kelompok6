@@ -1,5 +1,50 @@
 <script setup>
 import { ref } from 'vue'
+import {
+  Database,
+  Code2,
+  GitBranch,
+  LayoutDashboard,
+  Cpu,
+  Workflow,
+  Globe,
+  Server,
+} from 'lucide-vue-next'
+// Data & posisi awal bubble (dalam persen supaya tetap responsif)
+const bubbles = ref([
+  { id: 1, icon: Database, x: 6, y: 12, colorClass: 'bg-white/75 border-purple-200/60 text-purple-400/80 rounded-2xl p-3', anim: 'animate-float-slow' },
+  { id: 2, icon: Code2, x: 12, y: 78, colorClass: 'bg-pink-50/80 border-pink-200/60 text-pink-400/80 rounded-full p-2.5', anim: 'animate-float-delayed' },
+  { id: 3, icon: Workflow, x: 42, y: 10, colorClass: 'bg-sky-50/80 border-sky-200/60 text-sky-400/80 rounded-xl p-2.5', anim: 'animate-float-medium' },
+  { id: 4, icon: GitBranch, x: 46, y: 76, colorClass: 'bg-white/75 border-purple-100/70 text-purple-400/75 rounded-full p-2', anim: 'animate-float-slow' },
+  { id: 5, icon: LayoutDashboard, x: 90, y: 14, colorClass: 'bg-white/75 border-pink-200/60 text-pink-400/80 rounded-full p-3', anim: 'animate-float-delayed' },
+  { id: 6, icon: Cpu, x: 93, y: 52, colorClass: 'bg-purple-50/80 border-purple-200/60 text-purple-400/75 rounded-2xl p-2.5', anim: 'animate-float-medium' },
+  { id: 7, icon: Globe, x: 80, y: 82, colorClass: 'bg-sky-50/75 border-sky-200/60 text-sky-400/75 rounded-xl p-2.5', anim: 'animate-float-slow' },
+  { id: 8, icon: Server, x: 3, y: 45, colorClass: 'bg-white/70 border-zinc-200/60 text-zinc-400/70 rounded-full p-2', anim: 'animate-float-medium' },
+])
+
+// State untuk drag & drop
+const heroRef = ref(null)
+const draggingBubble = ref(null)
+
+const startDrag = (bubble, event) => {
+  draggingBubble.value = bubble
+  event.target.setPointerCapture(event.pointerId)
+}
+
+const onDrag = (event) => {
+  if (!draggingBubble.value || !heroRef.value) return
+  const rect = heroRef.value.getBoundingClientRect()
+  const newX = ((event.clientX - rect.left) / rect.width) * 100
+  const newY = ((event.clientY - rect.top) / rect.height) * 100
+
+  // Batasi agar bubble tidak keluar dari area Hero Section
+  draggingBubble.value.x = Math.min(Math.max(newX, 2), 96)
+  draggingBubble.value.y = Math.min(Math.max(newY, 4), 92)
+}
+
+const stopDrag = () => {
+  draggingBubble.value = null
+}
 import teamHeroImg from '../assets/team-hero.jpeg'
 import zafiraImg from '../assets/zafira.jpeg'
 import ruthImg from '../assets/ruth.jpeg'
@@ -8,75 +53,118 @@ import natasyaImg from '../assets/natasya.jpeg'
 const projects = ref([
   {
     id: 1,
-    category: 'UI/UX DESIGN',
+    category: 'INFORMATION SYSTEM MAJOR',
     bgClass: 'bg-[#F3EFFE]',
     dotClass: 'bg-[#C4B5FD]',
     miniTag: 'UI/UX & Research',
     miniTitle: 'A big possibilities.',
     title: 'Ruang Ide Zafira',
-    desc: 'Merancang antarmuka human-centered dari riset user hingga prototipe interaktif.',
-    tech: 'Interactive Prototype',
+    desc: 'Mahasiswa Sistem Informasi yang tertarik mengubah kebutuhan dan proses bisnis menjadi rancangan sistem, desain UI/UX, dan website.',
+    tech: 'BPMN · Figma · UML · Website',
+    route: '/ruang-ide/zafira',
   },
   {
     id: 2,
-    category: 'WEB DEVELOPMENT',
+    category: 'INFORMATION SYSTEM MAJOR',
     bgClass: 'bg-[#E6F7FF]',
     dotClass: 'bg-[#38BDF8]',
     miniTag: 'Frontend & Architecture',
     miniTitle: 'Responsive web stack.',
     title: 'Ruang Ide Ruth',
-    desc: 'Arsitektur frontend modern, modular component library, dan performa web responsif.',
-    tech: 'Vue.js & Tailwind',
+    desc: 'Mahasiswa Sistem Informasi yang senang merancang tampilan yang rapi, nyaman, dan mudah digunakan, berangkat dari kebutuhan penggunanya.',
+    tech: 'UML · BPMN · Figma',
+    route: '/ruang-ide/ruth',
   },
   {
     id: 3,
-    category: 'INFORMATION SYSTEM',
-    bgClass: 'bg-[#FEF9E7]',
-    dotClass: 'bg-[#FACC15]',
+    category: 'INFORMATION SYSTEM MAJOR',
+    bgClass: 'bg-[#FCE7F3]',
+    dotClass: 'bg-[#F472B6]',
     miniTag: 'System Analysis',
     miniTitle: 'Structural blueprint.',
     title: 'Ruang Ide Natasya',
-    desc: 'Perancangan sistem informasi terintegrasi, pemodelan proses bisnis, dan database.',
-    tech: 'BPMN & ERD Model',
+    desc: 'Mahasiswa Sistem Informasi yang senang merancang solusi digital, dari arsitektur enterprise dan audit TI sampai UI/UX dan website.',
+    tech: 'BPMN · Figma · Analisis Kebutuhan ·Website',
+    route: '/ruang-ide/natasya',
   },
 ])
 
 const teamMembers = ref([
   {
     name: 'Zafira Juliana',
-    roleTag: 'UI / UX DESIGNER',
+    roleTag: 'SYSTEM ANALYST',
     roleSub: 'Mahasiswa Sistem Informasi',
     image: zafiraImg,
-    bio: 'Fokus pada UI/UX Design, riset pengguna, serta desain antarmuka yang intuitif dan menawan.',
-    skills: ['Figma', 'Design System', 'Wireframing'],
+    bio: 'Mahasiswa Sistem Informasi yang tertarik mengubah kebutuhan dan proses bisnis menjadi rancangan sistem, desain UI/UX, dan website.',
+    skills: ['UI/UX Design', 'Prototyping', 'UML'],
   },
   {
     name: 'Ruth Chaterine Anastasya Lumbantobing',
-    roleTag: 'FRONTEND DEVELOPER',
+    roleTag: 'UI/UX DESIGNER',
     roleSub: 'Mahasiswa Sistem Informasi',
     image: ruthImg,
-    bio: 'Fokus pada Web & Frontend Development, menerjemahkan desain menjadi aplikasi yang responsif.',
-    skills: ['Vue.js', 'Tailwind CSS', 'HTML / CSS'],
+    bio: 'Mahasiswa Sistem Informasi yang senang merancang tampilan yang rapi, nyaman, dan mudah digunakan, berangkat dari kebutuhan penggunanya.',
+    skills: ['Figma', 'User Research', 'Wireframing'],
   },
   {
     name: 'Natasya Eka Putri',
-    roleTag: 'SYSTEM ANALYST',
+    roleTag: 'IT AUDITOR',
     roleSub: 'Mahasiswa Sistem Informasi',
     image: natasyaImg,
-    bio: 'Fokus pada Analisis Sistem Informasi, perancangan basis data, dan pemodelan alur proses bisnis.',
-    skills: ['System Analysis', 'Database', 'User Flow'],
+    bio: 'Mahasiswa Sistem Informasi yang senang merancang solusi digital, dari arsitektur enterprise dan audit TI sampai UI/UX dan website.',
+    skills: ['Enterprise Architecture', 'IT Audit', 'Figma'],
   },
 ])
 </script>
 
 <template>
   <div class="w-full">
-    <!-- 1. HERO SECTION -->
-    <section class="bg-gradient-to-br from-[#F7F4FF] via-[#FAF9FE] to-[#F3EEFF] py-16 md:py-24 px-6">
-      <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-center">
+    <!-- 1. HERO SECTION (Lebih Kreatif dengan Blobs & Dot Pattern) -->
+
+        <!-- 1. HERO SECTION (Lebih Kreatif dengan Blobs & Dot Pattern) -->
+    <section
+      ref="heroRef"
+      @pointermove="onDrag"
+      @pointerup="stopDrag"
+      @pointerleave="stopDrag"
+      class="relative overflow-hidden bg-gradient-to-br from-[#F7F4FF] via-[#FFF5FA] to-[#F3EEFF] py-16 md:py-24 px-6"
+    >
+      <!-- Dekorasi Dot Pattern -->
+      <div class="absolute inset-0 bg-dot-pattern opacity-70 pointer-events-none"></div>
+
+      <!-- Dekorasi Glowing Blobs (Ungu & Baby Pink Pastel) -->
+      <div class="absolute -top-24 -left-24 w-96 h-96 bg-purple-300/30 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-pink-200/40 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[30rem] h-[30rem] bg-sky-200/20 rounded-full blur-3xl pointer-events-none"></div>
+
+       <!-- Dekorasi Floating Bubbles Interaktif (Bisa Digeser Kursor) -->
+      <div class="absolute inset-0 overflow-hidden pointer-events-none z-20">
+        <div
+          v-for="bubble in bubbles"
+          :key="bubble.id"
+          @pointerdown.stop="startDrag(bubble, $event)"
+          :style="{
+            left: bubble.x + '%',
+            top: bubble.y + '%',
+            transform: 'translate(-50%, -50%)',
+          }"
+          :class="[
+            bubble.colorClass,
+            draggingBubble?.id === bubble.id ? 'scale-110 shadow-md cursor-grabbing z-30' : `${bubble.anim} cursor-grab hover:scale-105`,
+            'absolute pointer-events-auto border shadow-sm backdrop-blur-xs select-none touch-none transition-shadow'
+          ]"
+          title="Geser saya!"
+        >
+          <component :is="bubble.icon" class="w-4 h-4 md:w-5 md:h-5 pointer-events-none" />
+        </div>
+      </div>
+
+
+      <div class="relative z-10 max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-center">
+        <!-- Left Copy -->
         <div class="md:col-span-6 space-y-6">
-          <div class="inline-flex items-center gap-2 text-[10px] font-bold tracking-widest uppercase text-brand-purple">
-            <span class="w-1.5 h-1.5 rounded-full bg-brand-purple"></span>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur border border-purple-100 shadow-sm text-[10px] font-bold tracking-widest uppercase text-brand-purple">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-purple animate-pulse"></span>
             A Little Project by 3 Mahasiswa Sistem Informasi
           </div>
 
@@ -97,8 +185,8 @@ const teamMembers = ref([
               Jelajahi proyek
             </a>
             <a
-              href="#team"
-              class="px-6 py-2.5 rounded-full bg-white hover:bg-zinc-50 text-zinc-700 border border-zinc-200 text-xs font-semibold transition"
+              href="#about"
+              class="px-6 py-2.5 rounded-full bg-white/90 hover:bg-white text-zinc-700 border border-zinc-200 text-xs font-semibold transition"
             >
               Kenali tim kami
             </a>
@@ -109,8 +197,14 @@ const teamMembers = ref([
           </p>
         </div>
 
+        <!-- Right Illustration Card -->
         <div class="md:col-span-6 flex justify-center md:justify-end">
-          <div class="relative w-full max-w-md bg-white/80 backdrop-blur p-4 rounded-3xl shadow-sm border border-purple-100/70">
+          <div class="relative w-full max-w-md bg-white/85 backdrop-blur-md p-4 rounded-3xl shadow-md border border-white/80">
+            <!-- Badge kecil di pojok atas -->
+            <div class="hidden sm:flex items-center gap-1.5 absolute -top-3 -right-3 bg-white px-3 py-1 rounded-full shadow-sm border border-pink-100 text-[10px] font-semibold text-pink-500">
+              <span>✨</span> Team Portfolio
+            </div>
+
             <img
               :src="teamHeroImg"
               alt="Three Minds One Vision Team"
@@ -123,6 +217,7 @@ const teamMembers = ref([
         </div>
       </div>
     </section>
+
 
     <!-- 2. PROJECT HIGHLIGHTS -->
     <section id="projects" class="py-20 px-6 max-w-6xl mx-auto">
@@ -171,64 +266,19 @@ const teamMembers = ref([
 
           <div class="flex items-center justify-between pt-3 border-t border-zinc-100 text-[11px]">
             <span class="text-zinc-400 font-medium">{{ item.tech }}</span>
-            <a href="#" class="font-semibold text-zinc-700 hover:text-brand-purple transition">
+                        <router-link
+              :to="item.route || '#'"
+              class="font-semibold text-zinc-700 hover:text-brand-purple transition"
+            >
               Explore →
-            </a>
+            </router-link>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 3. ABOUT BRIEF -->
-    <section id="about" class="bg-[#F4F3F8] py-20 px-6">
-      <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-center">
-        <div class="md:col-span-6">
-          <div class="bg-white p-3 rounded-3xl shadow-sm border border-zinc-100 max-w-md">
-            <img
-              :src="teamHeroImg"
-              alt="About our team"
-              class="w-full h-auto rounded-2xl object-cover"
-            />
-          </div>
-        </div>
-
-        <div class="md:col-span-6 space-y-5">
-          <p class="text-[10px] font-bold tracking-widest uppercase text-brand-purple">
-            A Team, Not Just Classmates
-          </p>
-          <h2 class="text-2xl md:text-4xl font-extrabold text-zinc-900 leading-tight">
-            Berbeda karakter. <br />Saling melengkapi.
-          </h2>
-          <p class="text-sm text-zinc-500 leading-relaxed max-w-md">
-            Portofolio ini adalah ruang kecil kami untuk memperkenalkan diri, berbagi proses belajar, dan mendokumentasikan karya kami bersama.
-          </p>
-
-          <div class="flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1 rounded-full bg-white border border-zinc-200 text-[11px] font-medium text-zinc-600">
-              Fokus & Relevan
-            </span>
-            <span class="px-3 py-1 rounded-full bg-white border border-zinc-200 text-[11px] font-medium text-zinc-600">
-              Kolaboratif
-            </span>
-            <span class="px-3 py-1 rounded-full bg-white border border-zinc-200 text-[11px] font-medium text-zinc-600">
-              Berbasis Riset
-            </span>
-          </div>
-
-          <div class="pt-2">
-            <a
-              href="#team"
-              class="inline-block px-5 py-2.5 rounded-full bg-white hover:bg-zinc-50 text-zinc-800 border border-zinc-200 text-xs font-semibold shadow-sm transition"
-            >
-              Cerita di balik tim kami
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- 4. TEAM MEMBERS -->
-    <section id="team" class="py-20 px-6 max-w-6xl mx-auto">
+    <section id="about" class="scroll-mt-20 py-20 px-6 max-w-6xl mx-auto">
       <div class="flex items-end justify-between mb-10">
         <div>
           <p class="text-[10px] font-bold tracking-widest uppercase text-zinc-400 mb-1">
@@ -284,9 +334,13 @@ const teamMembers = ref([
     </section>
 
     <!-- 5. CTA FOOTER -->
-    <section id="contact" class="bg-[#F4F3F8] py-20 px-6 text-center">
-      <div class="max-w-xl mx-auto space-y-4">
-        <p class="text-[10px] font-bold tracking-widest uppercase text-zinc-400">
+    <section id="contact" class="relative overflow-hidden bg-gradient-to-br from-[#F4F3F8] via-[#FFF5FA] to-[#F3EEFF] py-20 px-6 text-center">
+      <!-- Dekorasi Dot Pattern & Blob -->
+      <div class="absolute inset-0 bg-dot-pattern opacity-50 pointer-events-none"></div>
+      <div class="absolute -bottom-16 left-1/2 -translate-x-1/2 w-80 h-80 bg-pink-200/35 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-xl mx-auto space-y-4">
+        <p class="text-[10px] font-bold tracking-widest uppercase text-brand-purple">
           Kolaborasi & Diskusi
         </p>
         <h2 class="text-2xl md:text-3xl font-extrabold text-zinc-900">
@@ -295,13 +349,14 @@ const teamMembers = ref([
         <p class="text-xs md:text-sm text-zinc-500 leading-relaxed">
           Kami senang mendengar cerita dan gagasan baru dari Anda. Mari berdiskusi santai tentang proyek berikutnya!
         </p>
+
         <div class="pt-3">
-          <a
-            href="mailto:halo@threeminds.id"
+          <router-link
+            to="/contact"
             class="inline-block px-7 py-2.5 rounded-full bg-brand-purple hover:bg-brand-purple-dark text-white text-xs font-semibold shadow-sm transition"
           >
             Hubungi kami
-          </a>
+          </router-link>
         </div>
       </div>
     </section>
